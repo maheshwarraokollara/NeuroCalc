@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroCalc - AI-Powered Math Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <h1>NeuroCalc</h1>
+            </div>
+            <div class="controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+                <button class="ai-toggle" id="aiToggle" aria-label="Toggle AI explanations">🤖</button>
+            </div>
+        </header>
+
+        <!-- Main Calculator Interface -->
+        <main class="calculator-main">
+            <!-- Display Area -->
+            <div class="display-section">
+                <div class="expression-display" id="expressionDisplay">0</div>
+                <div class="result-display" id="resultDisplay">0</div>
+                <div class="ai-explanation" id="aiExplanation"></div>
+            </div>
+
+            <!-- Memory & History Panel -->
+            <div class="memory-panel" id="memoryPanel">
+                <div class="panel-tabs">
+                    <button class="tab active" data-tab="history">History</button>
+                    <button class="tab" data-tab="memory">Memory</button>
+                    <button class="tab" data-tab="snippets">Snippets</button>
+                </div>
+                <div class="panel-content" id="panelContent"></div>
+            </div>
+
+            <!-- Button Grid -->
+            <div class="button-grid">
+                <!-- Scientific Functions Row -->
+                <button class="btn function" data-action="sin">sin</button>
+                <button class="btn function" data-action="cos">cos</button>
+                <button class="btn function" data-action="tan">tan</button>
+                <button class="btn function" data-action="log">log</button>
+                <button class="btn function" data-action="ln">ln</button>
+
+                <!-- Advanced Functions Row -->
+                <button class="btn function" data-action="sqrt">√</button>
+                <button class="btn function" data-action="pow">x^y</button>
+                <button class="btn function" data-action="factorial">x!</button>
+                <button class="btn operator" data-action="(">(</button>
+                <button class="btn operator" data-action=")">)</button>
+
+                <!-- Number Pad & Operations -->
+                <button class="btn clear" data-action="clear">C</button>
+                <button class="btn clear" data-action="backspace">⌫</button>
+                <button class="btn operator" data-action="/">/</button>
+                <button class="btn operator" data-action="*">×</button>
+                <button class="btn special" data-action="graph">📊</button>
+
+                <button class="btn number" data-action="7">7</button>
+                <button class="btn number" data-action="8">8</button>
+                <button class="btn number" data-action="9">9</button>
+                <button class="btn operator" data-action="-">-</button>
+                <button class="btn special" data-action="units">🔄</button>
+
+                <button class="btn number" data-action="4">4</button>
+                <button class="btn number" data-action="5">5</button>
+                <button class="btn number" data-action="6">6</button>
+                <button class="btn operator" data-action="+">+</button>
+                <button class="btn special" data-action="save">💾</button>
+
+                <button class="btn number" data-action="1">1</button>
+                <button class="btn number" data-action="2">2</button>
+                <button class="btn number" data-action="3">3</button>
+                <button class="btn equals" data-action="=" rowspan="2">=</button>
+                <button class="btn special" data-action="ai">🧠</button>
+
+                <button class="btn number" data-action="0" colspan="2">0</button>
+                <button class="btn number" data-action=".">.</button>
+                <button class="btn special" data-action="pi">π</button>
+            </div>
+        </main>
+
+        <!-- Graph Modal -->
+        <div class="modal" id="graphModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Graph Plotter</h3>
+                    <button class="close-btn" id="closeGraph">&times;</button>
+                </div>
+                <canvas id="graphCanvas" width="600" height="400"></canvas>
+                <div class="graph-controls">
+                    <input type="text" id="graphInput" placeholder="Enter function (e.g., x^2, sin(x))">
+                    <button id="plotGraph">Plot</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit Converter Modal -->
+        <div class="modal" id="unitModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Unit Converter</h3>
+                    <button class="close-btn" id="closeUnit">&times;</button>
+                </div>
+                <div class="unit-converter">
+                    <select id="unitCategory">
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="area">Area</option>
+                    </select>
+                    <div class="conversion-row">
+                        <input type="number" id="fromValue" placeholder="Value">
+                        <select id="fromUnit"></select>
+                        <span>=</span>
+                        <input type="number" id="toValue" readonly>
+                        <select id="toUnit"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
